@@ -10,19 +10,14 @@ struct SoundsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                        ForEach(Vibe.all) { option in
-                            Button { vibeID = option.id } label: {
-                                Label(option.name, systemImage: option.id == vibe.id ? "largecircle.fill.circle" : "circle")
-                                    .font(.subheadline)
-                                    .multilineTextAlignment(.leading)
-                                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                                    .padding(.horizontal, 10)
-                                    .background(.quaternary.opacity(option.id == vibe.id ? 1 : 0.4),
-                                                in: RoundedRectangle(cornerRadius: 10))
+                    // A plain Grid, not LazyVGrid: the lazy grid kept stale chips after a few taps.
+                    Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                        ForEach(Array(stride(from: 0, to: Vibe.all.count, by: 2)), id: \.self) { row in
+                            GridRow {
+                                ForEach(Vibe.all[row..<min(row + 2, Vibe.all.count)]) { option in
+                                    VibeChip(option: option, selection: $vibeID)
+                                }
                             }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(option.id == vibe.id ? .isSelected : [])
                         }
                     }
                     MySettingsPanel(subject: .vibe(vibe)).id(vibe.id)
@@ -36,5 +31,28 @@ struct SoundsView: View {
             .navigationTitle("Select your sound")
             .navigationBarTitleDisplayMode(.inline)
         }
+    }
+}
+
+/// One radio-style choice. Reads the selection itself, so it redraws whenever the selection changes;
+/// a plain `isSelected: Bool` input went stale after the first change on iOS 27.
+private struct VibeChip: View {
+    let option: Vibe
+    @Binding var selection: String
+
+    var body: some View {
+        let isSelected = selection == option.id
+        Button { selection = option.id } label: {
+            Label(option.name, systemImage: isSelected ? "largecircle.fill.circle" : "circle")
+                .font(.subheadline)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .frame(minHeight: 44)
+                .padding(.horizontal, 10)
+                .background(.quaternary.opacity(isSelected ? 1 : 0.4), in: RoundedRectangle(cornerRadius: 10))
+                .contentShape(RoundedRectangle(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

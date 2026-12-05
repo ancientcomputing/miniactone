@@ -59,3 +59,23 @@ func guitarOffsets(guitar: GuitarType, offset: Double) throws {
     #expect([s.gain, s.tone, s.reverb].map(Clock.label) == ["9:00", "1:00", "11:00"])
     #expect(!s.boost && s.mode == .clean)
 }
+
+/// Channel, boost, gain and tone for every preset, as on the settings cheat sheet (plus Punk).
+@Test func presetsMatchCheatSheet() {
+    let sheet: [(String, AmpMode, Bool, String, String)] = [
+        ("Pure clean", .clean, false, "9:00", "1:00"),
+        ("Edge of breakup", .clean, false, "2:00", "1:00"),
+        ("Blues overdrive", .clean, true, "11:00", "1:00"),
+        ("Warm lead", .clean, true, "3:00", "11:00"),
+        ("Santana lead", .drive, true, "12:00", "10:00"),
+        ("Classic rock crunch", .drive, false, "2:00", "1:00"),
+        ("Punk", .drive, false, "3:00", "1:30"),   // the app's own estimate, not on the sheet
+        ("Heavy crunch", .drive, true, "2:00", "11:00"),
+    ]
+    #expect(Vibe.all.map(\.name) == sheet.map(\.0))
+    for (vibe, row) in zip(Vibe.all, sheet) {
+        let s = vibe.settings
+        #expect(s.mode == row.1 && s.boost == row.2, "\(vibe.name) channel/boost")
+        #expect(Clock.label(s.gain) == row.3 && Clock.label(s.tone) == row.4, "\(vibe.name) gain/tone")
+    }
+}

@@ -71,12 +71,14 @@ Limit 100 [95]. No spaces after commas (they count). Leaves out the app name and
 ## App privacy
 
 - Data collection: **Data Not Collected.** No analytics, no network calls, no accounts. Saved tones stay in on-device storage; CSV export goes only where the user shares it.
-- Privacy policy URL: required even for "Data Not Collected". A one-page policy saying the above is enough. URL: TBD.
+- Privacy policy URL: https://thisbrain.ai/miniactone/privacy.html (source: `web/privacy.html`). Required even for "Data Not Collected". If a version starts using the network, update the page before that version ships.
 
 ## URLs
 
-- Support URL (required): TBD.
-- Marketing URL (optional): TBD.
+- Support URL (required): https://thisbrain.ai/miniactone/support.html (source: `web/support.html`).
+- Marketing URL (optional): leave empty for now, or use the support page.
+
+The pages work the same way as WineNoob's: the source lives in this repo's `web/` folder, and that folder is uploaded as-is to `thisbrain.ai/miniactone/` on the company site. The home page card, nav links and sitemap entries are in the company site's own repo. Settings in the app links to both pages (App Review guideline 5.1.1(i) wants the policy reachable inside the app too) and shows the version and build.
 
 ## Screenshots
 

@@ -29,13 +29,28 @@ struct SettingsView: View {
                 } footer: {
                     Text("Your saved tones stay on this device unless you export them.")
                 }
-                Section("About") {
+                Section {
                     Text("Knob settings for the Vox AC Mini. All settings are starting points; trust your ears.")
                     Text("Not affiliated with or endorsed by Vox or Korg.")
+                    // App Review guideline 5.1.1(i): the privacy policy must be reachable from inside the app.
+                    Link("Privacy Policy", destination: URL(string: "https://thisbrain.ai/miniactone/privacy.html")!)
+                    Link("Support", destination: URL(string: "https://thisbrain.ai/miniactone/support.html")!)
+                } header: {
+                    Text("About")
+                } footer: {
+                    Text("Version \(version)")
                 }
             }
             .navigationTitle("Settings")
         }
+    }
+
+    /// "1.0 (6)": marketing version and build, for support emails.
+    private var version: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "\(short) (\(build))"
     }
 
     private var csv: String {

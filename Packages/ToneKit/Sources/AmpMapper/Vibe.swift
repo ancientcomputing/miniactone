@@ -19,7 +19,7 @@ public struct Vibe: Identifiable, Sendable {
 
     // Channel, boost, gain and tone follow the settings cheat sheet. Reverb is the app's own: less as gain
     // rises (it muddies drive and boost), most on leads (stands in for the delay the amp lacks), moderate on
-    // cleans, near dry on rhythm crunch and punk.
+    // cleans, near dry on rhythm crunch and punk, and drenched on surf.
     // Ids are stored in saved entries, so keep them stable ("lead" is now Warm lead).
     public static let all: [Vibe] = [
         Vibe("clean", "Pure clean", "Maximum note separation, sparkle and dynamics.",
@@ -47,5 +47,10 @@ public struct Vibe: Identifiable, Sendable {
         Vibe("heavy", "Heavy crunch", "As heavy as this amp goes. Add a pedal for more.",
              ["Smoke on the Water", "Basket Case"],
              gain: "2:00", tone: "11:00", reverb: "8:30", boost: true, mode: .drive),
+        // Surf is not on the cheat sheet either: bright clean with the most reverb of any preset,
+        // standing in for a drippy spring tank.
+        Vibe("surf", "Surf", "Bright, twangy clean drenched in reverb.",
+             ["Misirlou", "Walk Don't Run", "Pipeline"],
+             gain: "10:00", tone: "2:00", reverb: "2:00", boost: false, mode: .clean),
     ]
 }

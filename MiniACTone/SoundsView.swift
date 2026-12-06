@@ -14,8 +14,11 @@ struct SoundsView: View {
                     Grid(horizontalSpacing: 8, verticalSpacing: 8) {
                         ForEach(Array(stride(from: 0, to: Vibe.all.count, by: 2)), id: \.self) { row in
                             GridRow {
-                                ForEach(Vibe.all[row..<min(row + 2, Vibe.all.count)]) { option in
+                                let options = Vibe.all[row..<min(row + 2, Vibe.all.count)]
+                                ForEach(options) { option in
+                                    // A lone chip in the last row spans both columns.
                                     VibeChip(option: option, selection: $vibeID)
+                                        .gridCellColumns(options.count == 1 ? 2 : 1)
                                 }
                             }
                         }

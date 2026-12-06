@@ -45,25 +45,22 @@ struct SongsView: View {
     }
 }
 
-struct FavoritesView: View {
+/// Favorite songs. Shown inside the Saved screen's navigation stack.
+struct FavoritesList: View {
     let library: SongLibrary
     @Favorites private var favorites
 
     var body: some View {
-        NavigationStack {
-            let saved = favorites.compactMap { id in library.songs.first { $0.id == id } }
-            List {
-                ForEach(saved) { SongRow(song: $0) }
-                    .onDelete { favorites.remove(atOffsets: $0) }
+        let saved = favorites.compactMap { id in library.songs.first { $0.id == id } }
+        List {
+            ForEach(saved) { SongRow(song: $0) }
+                .onDelete { favorites.remove(atOffsets: $0) }
+        }
+        .overlay {
+            if saved.isEmpty {
+                ContentUnavailableView("No favorites yet", systemImage: "star",
+                                       description: Text("Tap the star on a song to save it."))
             }
-            .overlay {
-                if saved.isEmpty {
-                    ContentUnavailableView("No favorites yet", systemImage: "star",
-                                           description: Text("Tap the star on a song to save it."))
-                }
-            }
-            .navigationTitle("Favorites")
-            .navigationDestination(for: Song.self) { SongDetailView(song: $0) }
         }
     }
 }

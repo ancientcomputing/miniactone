@@ -7,6 +7,8 @@ import ToneLibrary
 @Model
 final class UserResult {
     var date: Date
+    /// The player's name for this tone. Defaulted so entries saved before names existed still load.
+    var name: String = ""
     var songID: Int
     /// Set instead of a song id for preset sounds.
     var vibeID: String?
@@ -15,18 +17,16 @@ final class UserResult {
     var suggested: AmpSettings
     var final: AmpSettings
     var volume: Double?
-    /// 1 thumbs up, -1 thumbs down, 0 not rated.
-    var rating: Int
 
-    init(songID: Int, vibeID: String?, guitar: GuitarType, suggested: AmpSettings, final: AmpSettings, volume: Double?, rating: Int) {
+    init(name: String, songID: Int, vibeID: String?, guitar: GuitarType, suggested: AmpSettings, final: AmpSettings, volume: Double?) {
         date = .now
+        self.name = name
         self.songID = songID
         self.vibeID = vibeID
         guitarRaw = guitar.rawValue
         self.suggested = suggested
         self.final = final
         self.volume = volume
-        self.rating = rating
     }
 
     /// nil if the song or sound no longer exists.
@@ -39,8 +39,8 @@ final class UserResult {
             guard let song = songs[songID] else { return nil }
             (title, artist, toneTarget) = (song.title, song.artist, song.toneTarget)
         }
-        return ResultRecord(date: date, songID: vibeID == nil ? songID : nil, title: title, artist: artist, toneTarget: toneTarget,
+        return ResultRecord(date: date, name: name, songID: vibeID == nil ? songID : nil, title: title, artist: artist, toneTarget: toneTarget,
                      guitar: GuitarType(rawValue: guitarRaw) ?? .asSuggested,
-                     suggested: suggested, final: final, volume: volume, rating: rating)
+                     suggested: suggested, final: final, volume: volume)
     }
 }

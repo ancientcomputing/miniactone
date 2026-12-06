@@ -20,14 +20,14 @@ struct SettingsView: View {
                     Text("Humbuckers turn Tone up an hour. Single-coils turn it down half an hour.")
                 }
                 Section {
-                    LabeledContent("Saved entries", value: "\(results.count)")
+                    LabeledContent("Saved tones", value: "\(results.count)")
                     ShareLink("Export as CSV", item: ResultsFile(text: csv),
-                              preview: SharePreview("AC Mini results"))
+                              preview: SharePreview("MiniACTone tones"))
                         .disabled(results.isEmpty)
                 } header: {
-                    Text("My results")
+                    Text("My tones")
                 } footer: {
-                    Text("Your \"I ended up at…\" entries stay on this device unless you export them.")
+                    Text("Your saved tones stay on this device unless you export them.")
                 }
                 Section("About") {
                     Text("Knob settings for the Vox AC Mini. All settings are starting points; trust your ears.")
@@ -58,6 +58,6 @@ private struct ResultsFile: Transferable {
 
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .commaSeparatedText) { Data($0.text.utf8) }
-            .suggestedFileName("AC Mini results.csv")
+            .suggestedFileName("MiniACTone tones.csv")
     }
 }

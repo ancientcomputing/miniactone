@@ -71,6 +71,7 @@ func guitarOffsets(guitar: GuitarType, offset: Double) throws {
         ("Classic rock crunch", .drive, false, "2:00", "1:00"),
         ("Punk", .drive, false, "3:00", "1:30"),   // the app's own estimate, not on the sheet
         ("Heavy crunch", .drive, true, "2:00", "11:00"),
+        ("Surf", .clean, false, "10:00", "2:00"),  // the app's own estimate, not on the sheet
     ]
     #expect(Vibe.all.map(\.name) == sheet.map(\.0))
     for (vibe, row) in zip(Vibe.all, sheet) {

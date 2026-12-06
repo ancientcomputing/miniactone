@@ -17,6 +17,14 @@ enum ResultSubject {
         if case .vibe(let vibe) = self { vibe.id } else { nil }
     }
 
+    /// The song title or sound name, used as a new tone's default name.
+    var title: String {
+        switch self {
+        case .song(let song): song.title
+        case .vibe(let vibe): vibe.name
+        }
+    }
+
     var suggested: AmpSettings {
         switch self {
         case .song(let song): song.settings
@@ -54,31 +62,30 @@ struct MySettingsPanel: View {
                 suggestedPanel
             }
         }
-        .sheet(item: $draft) { EndedUpView(subject: subject, draft: $0) }
+        .sheet(item: $draft) { EndedUpView(draft: $0) }
     }
 
     private var suggestedPanel: some View {
-        TunablePanel(base: subject.suggested) { draft = ResultDraft(settings: $0) }
+        TunablePanel(base: subject.suggested) { draft = ResultDraft(new: subject, settings: $0) }
     }
 
     private func yourPanel(_ mine: UserResult) -> some View {
         VStack(spacing: 10) {
             AmpPanel(settings: mine.final, volume: mine.volume)
-            Text("Saved \(mine.date.formatted(date: .abbreviated, time: .shortened))\(ratingText(mine.rating))")
-                .font(.footnote).foregroundStyle(.secondary)
+            VStack(spacing: 2) {
+                Text(mine.name.isEmpty ? subject.title : mine.name).font(.headline)
+                Text("Saved \(mine.date.formatted(date: .abbreviated, time: .shortened))")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
             Button {
-                draft = ResultDraft(settings: mine.final, volume: mine.volume, rating: mine.rating)
-            } label: { Text("Update my settings").frame(maxWidth: .infinity) }
+                draft = ResultDraft(editing: mine, fallbackName: subject.title)
+            } label: { Text("Edit my tone").frame(maxWidth: .infinity) }
                 .buttonStyle(.borderedProminent)
-            Button("Delete this entry", role: .destructive) {
+            Button("Delete this tone", role: .destructive) {
                 context.delete(mine)
                 try? context.save()
             }
             .font(.footnote)
         }
-    }
-
-    private func ratingText(_ rating: Int) -> String {
-        rating > 0 ? " · 👍" : rating < 0 ? " · 👎" : ""
     }
 }

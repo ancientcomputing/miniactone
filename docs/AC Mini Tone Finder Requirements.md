@@ -1,6 +1,6 @@
 # AC Mini Tone Finder: Requirements
 
-Dec 5, 2026 · @Ben Chong
+Dec 5, 2026 · @Ben Chong · updated Dec 6, 2026 (Saved screen)
 
 ## Overview and goals
 
@@ -40,14 +40,20 @@ The AC Mini is a 10 W solid-state combo with a 3 inch speaker, an all-analog "Dy
 
 One main screen: a search field on top, the AC Mini panel in the middle, the explanation below.
 
-1. **Find the song.** Type with autocomplete (MusicKit catalog search), tap "Listen" (ShazamKit), or pick a vibe chip (Pure clean, Edge of breakup, Blues overdrive, Classic rock crunch, Punk, Lead).
+1. **Find the song.** Type with autocomplete (MusicKit catalog search), tap "Listen" (ShazamKit), or pick a sound chip (Pure clean, Edge of breakup, Blues overdrive, Warm lead, Santana lead, Classic rock crunch, Punk, Heavy crunch, and Surf as a full-width last row).
 2. **See the panel.** A skeuomorphic AC Mini panel animates to the settings: four knobs with clock labels and a Boost LED.
 3. **Read why.** One line on the tone ("Chimey, slightly broken-up rhythm, Vox-ish already"), the source badge (Verified, Researched, Best guess), pickup and guitar volume tips, and what the amp cannot do ("Original uses a fuzz pedal; Boost gets you partway").
 4. **Nudge it.** Three controls: Cleaner/Dirtier, Darker/Brighter, Drier/Wetter. Each moves the knobs through the same mapping, not freehand.
 5. **Part toggle.** Rhythm / Lead when the song has both.
-6. **Save and feedback.** Save to a Favorites list; thumbs up/down; "I ended up at..." lets the user enter their final knob positions.
+6. **Save.** Star a song to add it to Favorites. "I ended up at..." saves a named tone: the user names it (prefilled with the song or sound name) and enters their final knob positions, switches and optional volume. There is no thumbs up/down: with no backend, nothing would collect it.
 
-Secondary screens: Favorites, Settings (guitar type: single-coil / humbucker / P90, which shifts Tone and Gain offsets), About.
+Tabs: Sounds, Songs, Saved, Settings (guitar type: single-coil / humbucker / P90, which shifts Tone and Gain offsets; CSV export; About).
+
+**Saved screen.** Tapping the Saved tab opens a full-screen view with its own bottom bar instead of the tab bar: ← (back to the previous tab), My tones, Favorites. It reopens on whichever list was used last.
+
+- **My tones:** the user's saved tones, newest first. Each row shows the name, what it is for (song and artist, or preset sound) and a settings summary. Tapping one shows the panel with its settings, a link to the song, Edit (the same form as "I ended up at...", editing in place) and Delete. Swipe to delete.
+- **Favorites:** starred songs; tap to open the song, swipe to remove.
+- On a song or sound screen that already has a saved tone, a Yours / Suggested switch shows it, with "Edit my tone" and "Delete this tone".
 
 ## Song to knob settings: the translation pipeline
 
@@ -146,7 +152,7 @@ The calibration table is the product's core asset. Values below are starting poi
 - `ToneProfile`: as in the pipeline section, plus `parts` (rhythm and lead profiles when they differ).
 - `LibraryEntry`: songRef, toneProfiles, sources \[URL\], verified (bool), libraryVersion.
 - `CalibrationAnchor`: driveClass, gainMin, gainMax, tone, reverb, boost, notes. Shipped as JSON so it can be updated without an app release.
-- `UserResult`: songRef, computed settings, user's final settings, thumbs, date. Stored on device (SwiftData), never uploaded without opt-in.
+- `UserResult` (a saved tone): name, songRef or preset sound id, guitar type, computed settings, user's final settings, optional volume, date. Stored on device (SwiftData), never uploaded without opt-in.
 
 The user's "I ended up at..." entries are the best calibration data the app will ever get. With opt-in, aggregate them to retune anchors.
 
@@ -221,7 +227,7 @@ Accuracy is judged against Ben's ears on a fixed test set, not against what a mo
 3. `LibraryBuilder`: batch tool, first 200 songs, review output by hand.
 4. `SongResolver` + tier 1 and 4 lookups. First TestFlight.
 5. Tier 3 live research + caching.
-6. ShazamKit listen mode, nudges, favorites, feedback.
+6. ShazamKit listen mode, nudges, favorites, Saved screen with named tones.
 7. Grow the library to 2,000+ songs; run the 100-song eval; App Store.
 
 **Open questions**

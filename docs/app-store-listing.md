@@ -80,16 +80,18 @@ Limit 100 [95]. No spaces after commas (they count). Leaves out the app name and
 
 ## Screenshots
 
-Required: one iPhone set at 6.9" (1320 × 2868) or 6.5" (1284 × 2778); Apple scales it down for smaller phones. The README screenshots are from an iPhone 18 Pro simulator (6.3") and are the wrong size; retake on a 6.9" simulator with the status bar set to 9:41.
+Required: one iPhone set at 6.9" (1320 × 2868) or 6.5" (1284 × 2778); Apple scales it down for smaller phones.
 
-Suggested order, with a short caption each:
+The set is in `docs/app-store-screenshots/`: 1320 × 2868 PNGs with no alpha channel, taken on the iPhone 18 Pro Max simulator with the status bar at 9:41, in light mode, from build 5. Upload them in file order. They have no caption overlays; add those in a design tool if wanted.
 
-1. Sounds screen with a sound picked: "Pick a sound. See every knob."
-2. A song screen (for example a Shadows instrumental): "1,000 songs, ready to dial in."
-3. Nudge buttons after a couple of taps: "Too clean? Nudge it."
-4. "I ended up at…" form with a name typed: "Save the tone you ended up with."
-5. Saved → My tones with three or four named tones: "All your tones in one place."
-6. Settings with the pickup picker: "Tuned for your pickups."
+Order, with a short caption for each if you add overlays:
+
+1. `1-sounds.png`: Edge of breakup picked. "Pick a sound. See every knob."
+2. `2-song.png`: Apache, starred. "1,000 songs, ready to dial in."
+3. `3-nudge.png`: Classic rock crunch after Dirtier ×2 and Brighter. "Too clean? Nudge it."
+4. `4-ended-up.png`: the form, named "Friday night rhythm", volume recorded. "Save the tone you ended up with."
+5. `5-my-tones.png`: four named tones. "All your tones in one place."
+6. `6-settings.png`: the pickup menu open. "Tuned for your pickups."
 
 ## Notes for App Review
 

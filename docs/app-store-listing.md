@@ -97,6 +97,8 @@ Order, with a short caption for each if you add overlays:
 
 ## Notes for App Review
 
+App Review asked for more on the first submission; the full answers, which also go in the Notes field, are in [app-review-notes.md](app-review-notes.md). The short note below is the original.
+
 > MiniACTone needs no account and no network connection. Pick a sound on the Sounds tab or a song on the Songs tab to see knob settings for the Vox AC Mini amplifier; "I ended up at…" saves a named tone under the Saved tab. The app is not affiliated with Vox or Korg; their names are used only to say which amp the settings are for.
 
 ### Private Cloud Compute entitlement

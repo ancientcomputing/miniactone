@@ -1,6 +1,6 @@
 # App Store listing: MiniACTone
 
-Copy for App Store Connect, version 1.0. Live on the App Store since December 2026: https://apps.apple.com/app/mini-ac-tone/id6843457561 Character limits are Apple's; the counts in brackets are for the text as written.
+Copy for App Store Connect, version 1.0. Live on the [App Store](https://apps.apple.com/app/mini-ac-tone/id6843457561) since December 2026. Character limits are Apple's; the counts in brackets are for the text as written.
 
 ## Trademark rules for this listing
 

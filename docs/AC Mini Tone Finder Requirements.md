@@ -235,5 +235,5 @@ Accuracy is judged against Ben's ears on a fixed test set, not against what a mo
 - Does the AC Mini's panel print numbers (0 to 10) or only tick marks? Decides whether the UI shows numbers or clock positions.
 - How do Gain and Boost interact at low Gain? Needs listening tests before anchors are final.
 - Foundation Models needs an Apple Intelligence capable iPhone. Is tier 4 skipped on older phones, or routed to the cloud?
-- Free, paid up front, or free with a tip jar?
+- ~~Free, paid up front, or free with a tip jar?~~ Answered: free, with no In-App Purchases. Version 1.0 shipped on the App Store in December 2026.
 - Is there a route to Vox/Korg (official companion app, or listing on their site) once v1 works?

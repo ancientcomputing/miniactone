@@ -1,6 +1,6 @@
 # App Store listing: MiniACTone
 
-Draft copy for App Store Connect, version 1.0. Character limits are Apple's; the counts in brackets are for the text as written.
+Copy for App Store Connect, version 1.0. Live on the App Store since December 2026: https://apps.apple.com/app/mini-ac-tone/id6843457561 Character limits are Apple's; the counts in brackets are for the text as written.
 
 ## Trademark rules for this listing
 
@@ -66,7 +66,7 @@ Limit 100 [95]. No spaces after commas (they count). Leaves out the app name and
 
 - Primary category: Music. Secondary: Utilities.
 - Age rating: 4+ (answer "None" to every content question).
-- Price: to decide (open question in the requirements doc: free, paid, or free with a tip jar).
+- Price: Free, with no In-App Purchases.
 
 ## App privacy
 

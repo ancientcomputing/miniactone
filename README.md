@@ -1,6 +1,10 @@
-# AC Mini Tone Finder
+# MiniACTone
 
 iPhone app (iOS 26+) with knob settings for the Vox AC Mini. Shows on the home screen as MiniACTone.
+
+<a href="https://apps.apple.com/app/mini-ac-tone/id6843457561"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="200" height="67"></a>
+
+Get it on the [App Store](https://apps.apple.com/app/mini-ac-tone/id6843457561). [Support](https://thisbrain.ai/miniactone/support.html) · [Privacy](https://thisbrain.ai/miniactone/privacy.html) · Apache License 2.0. Not affiliated with or endorsed by Vox or Korg.
 
 <p>
   <img src="docs/screenshots/sounds.png" alt="Sounds: pick a preset sound and see the amp panel with nudge buttons" width="300">
